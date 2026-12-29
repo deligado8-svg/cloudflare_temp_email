@@ -37,14 +37,27 @@ jobs:
            pnpm install --no-frozen-lockfile --prod=false
            pnpm exec vite --version
 
-           if [ -n "$use_worker_assets_with_telegram" ]; then
+           if [ -n "$use_worker_assets" ]; then
+          cd "$GITHUB_WORKSPACE/frontend"
+
+          echo "Current directory:"
+          pwd
+
+          echo "Installing frontend dependencies..."
+          pnpm install --no-frozen-lockfile --prod=false
+
+          echo "Checking Vite..."
+          ls -la node_modules/.bin/vite
+          pnpm exec vite --version
+
+          if [ -n "$use_worker_assets_with_telegram" ]; then
           pnpm build:telegram:pages
           else
-             pnpm build:pages
-            fi
+          pnpm build:pages
+          fi
 
-           cd ..
-
+          cd "$GITHUB_WORKSPACE"
+          fi
           export debug_mode=${{ secrets.DEBUG_MODE }}
           export use_mail_wasm_parser=${{ secrets.BACKEND_USE_MAIL_WASM_PARSER }}
           
