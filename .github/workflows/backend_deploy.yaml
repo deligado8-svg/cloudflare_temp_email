@@ -34,20 +34,16 @@ jobs:
           export use_worker_assets_with_telegram=${{ secrets.USE_WORKER_ASSETS_WITH_TELEGRAM }}
           
            cd frontend/
-          pnpm --dir frontend install --no-frozen-lockfile --prod=false
-          pnpm --dir frontend exec vite --version
-          pnpm --dir frontend run build:pages
-          pnpm exec vite --version
+           pnpm install --no-frozen-lockfile --prod=false
+           pnpm exec vite --version
 
-          if [ -n "$use_worker_assets_with_telegram" ]; then
-           echo "Building with telegram pages"
-           pnpm build:telegram:pages
-            else
-             echo "Building with normal pages"
-               fi
+           if [ -n "$use_worker_assets_with_telegram" ]; then
+          pnpm build:telegram:pages
+          else
+             pnpm build:pages
+            fi
 
-                 cd ..
-                  fi
+           cd ..
 
           export debug_mode=${{ secrets.DEBUG_MODE }}
           export use_mail_wasm_parser=${{ secrets.BACKEND_USE_MAIL_WASM_PARSER }}
