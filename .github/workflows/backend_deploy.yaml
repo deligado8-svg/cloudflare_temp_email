@@ -34,7 +34,9 @@ jobs:
           export use_worker_assets_with_telegram=${{ secrets.USE_WORKER_ASSETS_WITH_TELEGRAM }}
           
            cd frontend/
-          pnpm install --no-frozen-lockfile --prod=false
+          pnpm --dir frontend install --no-frozen-lockfile --prod=false
+          pnpm --dir frontend exec vite --version
+          pnpm --dir frontend run build:pages
           pnpm exec vite --version
 
           if [ -n "$use_worker_assets_with_telegram" ]; then
@@ -42,7 +44,6 @@ jobs:
            pnpm build:telegram:pages
             else
              echo "Building with normal pages"
-              pnpm build:pages
                fi
 
                  cd ..
