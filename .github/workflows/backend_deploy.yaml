@@ -33,9 +33,9 @@ jobs:
           export use_worker_assets=${{ secrets.USE_WORKER_ASSETS }}
           export use_worker_assets_with_telegram=${{ secrets.USE_WORKER_ASSETS_WITH_TELEGRAM }}
           
-           if [ -n "$use_worker_assets" ]; then
-           pnpm --dir frontend install --no-frozen-lockfile
            cd frontend/
+          pnpm install --no-frozen-lockfile --prod=false
+          pnpm exec vite --version
 
           if [ -n "$use_worker_assets_with_telegram" ]; then
            echo "Building with telegram pages"
