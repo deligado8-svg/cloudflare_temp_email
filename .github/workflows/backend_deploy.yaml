@@ -33,18 +33,20 @@ jobs:
           export use_worker_assets=${{ secrets.USE_WORKER_ASSETS }}
           export use_worker_assets_with_telegram=${{ secrets.USE_WORKER_ASSETS_WITH_TELEGRAM }}
           
-          if [ -n "$use_worker_assets" ]; then
-            cd frontend/
-            pnpm install --no-frozen-lockfile
-            if [ -n "$use_worker_assets_with_telegram" ]; then
-              echo "Building with telegram pages"
-              pnpm build:telegram:pages
+           if [ -n "$use_worker_assets" ]; then
+           pnpm --dir frontend install --no-frozen-lockfile
+           cd frontend/
+
+          if [ -n "$use_worker_assets_with_telegram" ]; then
+           echo "Building with telegram pages"
+           pnpm build:telegram:pages
             else
-              echo "Building with normal pages"
+             echo "Building with normal pages"
               pnpm build:pages
-            fi
-            cd ..
-          fi
+               fi
+
+                 cd ..
+                  fi
 
           export debug_mode=${{ secrets.DEBUG_MODE }}
           export use_mail_wasm_parser=${{ secrets.BACKEND_USE_MAIL_WASM_PARSER }}
